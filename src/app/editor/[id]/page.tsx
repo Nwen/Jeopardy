@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { Category, Question } from '@/types';
@@ -48,9 +48,10 @@ function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
-export default function EditorPage({ params }: Readonly<{ params: Readonly<{ id: string }> }>) {
+export default function EditorPage({ params }: Readonly<{ params: Promise<{ id: string }> }>) {
+  const { id } = use(params);
   const router = useRouter();
-  const isNew = params.id === 'new';
+  const isNew = id === 'new';
   const [gridName, setGridName] = useState('Ma grille');
   const [categories, setCategories] = useState<Category[]>(emptyGrid().categories);
   const [loading, setLoading] = useState(!isNew);
@@ -59,14 +60,14 @@ export default function EditorPage({ params }: Readonly<{ params: Readonly<{ id:
 
   useEffect(() => {
     if (isNew) return;
-    fetch(`/api/grids/${params.id}`)
+    fetch(`/api/grids/${id}`)
       .then(r => r.json())
       .then(data => {
         setGridName(data.name);
         setCategories(data.categories.map((c: Category) => ({ ...c, id: c.id ?? genId() })));
         setLoading(false);
       });
-  }, [params.id, isNew]);
+  }, [id, isNew]);
 
   const updateCategoryName = (catId: string, name: string) => {
     setCategories(cats => cats.map(c => c.id === catId ? { ...c, name } : c));
@@ -125,7 +126,7 @@ export default function EditorPage({ params }: Readonly<{ params: Readonly<{ id:
     setSaving(true);
     const body = { name: gridName, categories };
     const res = await adminFetch(
-      isNew ? '/api/grids' : `/api/grids/${params.id}`,
+      isNew ? '/api/grids' : `/api/grids/${id}`,
       { method: isNew ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
     );
     setSaving(false);
@@ -190,7 +191,7 @@ export default function EditorPage({ params }: Readonly<{ params: Readonly<{ id:
             {saving ? 'Sauvegarde...' : saved ? '✓ Sauvegardé !' : 'Enregistrer'}
           </button>
           {!isNew && (
-            <Link href={`/quiz/${params.id}`} className="bg-green-700 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-xl uppercase transition">
+            <Link href={`/quiz/${id}`} className="bg-green-700 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-xl uppercase transition">
               ▶ Jouer
             </Link>
           )}

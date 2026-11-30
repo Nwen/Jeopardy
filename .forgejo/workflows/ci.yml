@@ -1,0 +1,36 @@
+# CI : chaque PR (dont celles de Renovate) doit passer ces étapes.
+# Renovate ne fusionne automatiquement une PR mineure ou correctif que si ce job est vert.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: docker
+    timeout-minutes: 25
+    # Même version majeure de Node que le Dockerfile.
+    container:
+      image: node:20-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+        env:
+          DATABASE_URL: file:/tmp/build.db
+      - run: npm run build
+        env:
+          DATABASE_URL: file:/tmp/build.db
+      - name: Migrations, démarrage et requêtes
+        env:
+          DATABASE_URL: file:/tmp/ci.db
+          PORT: "3000"
+          HOSTNAME: 127.0.0.1
+          URL: http://127.0.0.1:3000/
+        run: |
+          npx prisma migrate deploy
+          cp -r .next/static .next/standalone/.next/
+          [ -d public ] && cp -r public .next/standalone/ || true
+          node .next/standalone/server.js > /tmp/app.log 2>&1 &
+          ok=; for i in $(seq 1 60); do curl -fsS -o /dev/null "$URL" && { ok=1; break; }; sleep 2; done; [ -n "$ok" ] || { echo "pas de réponse sur $URL"; cat /tmp/app.log; exit 1; }; echo "OK $URL"
+          curl -fsS http://127.0.0.1:3000/api/grids

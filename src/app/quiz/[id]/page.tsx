@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { Grid, Category } from '@/types';
 import AutoFitText from '@/components/AutoFitText';
@@ -18,7 +18,8 @@ function initBoard(categories: Category[]): CellState[][] {
   return categories.map(cat => cat.questions.map(() => ({ played: false, correct: null })));
 }
 
-export default function QuizPage({ params }: Readonly<{ params: Readonly<{ id: string }> }>) {
+export default function QuizPage({ params }: Readonly<{ params: Promise<{ id: string }> }>) {
+  const { id } = use(params);
   const [grid, setGrid] = useState<Grid | null>(null);
   const [board, setBoard] = useState<CellState[][]>([]);
   const [players, setPlayers] = useState<Player[]>([]);
@@ -32,14 +33,14 @@ export default function QuizPage({ params }: Readonly<{ params: Readonly<{ id: s
   const [editScoreValue, setEditScoreValue] = useState('');
 
   useEffect(() => {
-    fetch(`/api/grids/${params.id}`)
+    fetch(`/api/grids/${id}`)
       .then(r => r.json())
       .then(data => {
         setGrid(data);
         setBoard(initBoard(data.categories));
         setLoading(false);
       });
-  }, [params.id]);
+  }, [id]);
 
   const addPlayer = () => {
     const name = newPlayerName.trim();

@@ -40,3 +40,6 @@ next-env.d.ts
 
 # claude
 /.claude
+
+# client Prisma généré (prisma generate)
+/src/generated

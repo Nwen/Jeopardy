@@ -14,7 +14,7 @@ export default function DialogHost() {
     const submit = () => { request.resolve(value); setValue(''); };
     const cancel = () => { request.resolve(null); setValue(''); };
     return (
-      <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-6 z-[100]">
+      <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-6 z-100">
         <div className="bg-purple-950 border-4 border-jeopardy-gold rounded-2xl max-w-sm w-full p-6">
           <p className="text-white font-bold mb-4">{request.message}</p>
           <input
@@ -26,7 +26,7 @@ export default function DialogHost() {
               else if (e.key === 'Escape') cancel();
             }}
             autoFocus
-            className="w-full bg-purple-900 text-white px-4 py-3 rounded-xl outline-none mb-4"
+            className="w-full bg-purple-900 text-white px-4 py-3 rounded-xl outline-hidden mb-4"
           />
           <div className="flex gap-3 justify-end">
             <button onClick={cancel} className="bg-purple-800 hover:bg-purple-700 text-white font-bold px-5 py-2 rounded-lg transition">
@@ -43,7 +43,7 @@ export default function DialogHost() {
 
   if (request.type === 'confirm') {
     return (
-      <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-6 z-[100]">
+      <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-6 z-100">
         <div className="bg-purple-950 border-4 border-jeopardy-gold rounded-2xl max-w-sm w-full p-6">
           <p className="text-white font-bold mb-6">{request.message}</p>
           <div className="flex gap-3 justify-end">
@@ -69,7 +69,7 @@ export default function DialogHost() {
       reset();
     };
     return (
-      <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-6 z-[100]">
+      <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-6 z-100">
         <div className="bg-purple-950 border-4 border-jeopardy-gold rounded-2xl max-w-sm w-full p-6">
           <p className="text-white font-bold mb-4">{request.message}</p>
           <input
@@ -78,7 +78,7 @@ export default function DialogHost() {
             onChange={e => setValue(e.target.value)}
             placeholder="Nouveau mot de passe"
             autoFocus
-            className="w-full bg-purple-900 text-white px-4 py-3 rounded-xl outline-none mb-3 placeholder-purple-500"
+            className="w-full bg-purple-900 text-white px-4 py-3 rounded-xl outline-hidden mb-3 placeholder-purple-500"
           />
           <input
             type="password"
@@ -86,7 +86,7 @@ export default function DialogHost() {
             onChange={e => setConfirmValue(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') submit(); }}
             placeholder="Confirmer le mot de passe"
-            className="w-full bg-purple-900 text-white px-4 py-3 rounded-xl outline-none mb-3 placeholder-purple-500"
+            className="w-full bg-purple-900 text-white px-4 py-3 rounded-xl outline-hidden mb-3 placeholder-purple-500"
           />
           {setupError && <p className="text-red-400 text-sm mb-3">{setupError}</p>}
           <div className="flex gap-3 justify-end">
@@ -103,7 +103,7 @@ export default function DialogHost() {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-6 z-[100]">
+    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-6 z-100">
       <div className="bg-purple-950 border-4 border-jeopardy-gold rounded-2xl max-w-sm w-full p-6">
         <p className="text-white font-bold mb-6">{request.message}</p>
         <div className="flex justify-end">

@@ -1,10 +1,13 @@
+// L'URL de la base est dans prisma.config.ts (Prisma 7 : plus de `url` ici).
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
 }
 
+// Client généré dans src/generated/prisma (ignoré par Git), importé par
+// src/lib/prisma.ts.
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 model Grid {

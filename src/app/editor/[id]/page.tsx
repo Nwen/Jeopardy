@@ -154,16 +154,16 @@ export default function EditorPage({ params }: Readonly<{ params: Promise<{ id: 
     <main className="min-h-screen p-6">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8 flex-wrap">
-        <Link href="/" className="text-purple-300 hover:text-white transition flex-shrink-0">
+        <Link href="/" className="text-purple-300 hover:text-white transition shrink-0">
           ← Retour
         </Link>
         <input
           value={gridName}
           onChange={e => setGridName(e.target.value)}
-          className="text-2xl font-black text-jeopardy-gold bg-transparent border-b-2 border-jeopardy-gold outline-none flex-1 min-w-40 tracking-wide"
+          className="text-2xl font-black text-jeopardy-gold bg-transparent border-b-2 border-jeopardy-gold outline-hidden flex-1 min-w-40 tracking-wide"
           placeholder="Nom de la grille"
         />
-        <div className="flex gap-3 flex-shrink-0">
+        <div className="flex gap-3 shrink-0">
           <label className="bg-purple-800 hover:bg-purple-700 text-white font-bold px-5 py-3 rounded-xl uppercase transition cursor-pointer">
             Importer
             <input
@@ -208,7 +208,7 @@ export default function EditorPage({ params }: Readonly<{ params: Promise<{ id: 
                 <input
                   value={cat.name}
                   onChange={e => updateCategoryName(cat.id, e.target.value)}
-                  className="w-full bg-purple-950 border-2 border-jeopardy-gold text-jeopardy-gold font-black text-center uppercase p-3 rounded-xl outline-none focus:border-purple-300 text-sm tracking-wide"
+                  className="w-full bg-purple-950 border-2 border-jeopardy-gold text-jeopardy-gold font-black text-center uppercase p-3 rounded-xl outline-hidden focus:border-purple-300 text-sm tracking-wide"
                   placeholder="Catégorie"
                 />
                 {categories.length > 1 && (
@@ -230,7 +230,7 @@ export default function EditorPage({ params }: Readonly<{ params: Promise<{ id: 
                     onChange={e => updateQuestion(cat.id, qIdx, 'question', e.target.value)}
                     placeholder="Question..."
                     rows={3}
-                    className="w-full bg-purple-900 text-white text-sm p-2 rounded-lg outline-none resize-none mb-2 placeholder-purple-600 focus:bg-purple-800 transition"
+                    className="w-full bg-purple-900 text-white text-sm p-2 rounded-lg outline-hidden resize-none mb-2 placeholder-purple-600 focus:bg-purple-800 transition"
                   />
 
                   {q.imageUrl ? (
@@ -263,7 +263,7 @@ export default function EditorPage({ params }: Readonly<{ params: Promise<{ id: 
                     value={q.answer}
                     onChange={e => updateQuestion(cat.id, qIdx, 'answer', e.target.value)}
                     placeholder="Réponse..."
-                    className="w-full bg-green-950 border border-green-800 text-green-300 text-sm p-2 rounded-lg outline-none placeholder-green-800 focus:bg-green-900 transition"
+                    className="w-full bg-green-950 border border-green-800 text-green-300 text-sm p-2 rounded-lg outline-hidden placeholder-green-800 focus:bg-green-900 transition"
                   />
                 </div>
               ))}
@@ -271,7 +271,7 @@ export default function EditorPage({ params }: Readonly<{ params: Promise<{ id: 
           ))}
 
           {/* Add category */}
-          <div className="w-60 flex-shrink-0 pt-3">
+          <div className="w-60 shrink-0 pt-3">
             <button
               onClick={addCategory}
               className="w-full h-16 bg-purple-950 border-2 border-dashed border-purple-700 text-purple-400 font-bold rounded-xl hover:border-purple-500 hover:text-purple-300 transition text-lg"

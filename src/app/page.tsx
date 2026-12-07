@@ -119,7 +119,7 @@ export default function Home() {
                     })}
                   </p>
                 </div>
-                <div className="flex gap-3 flex-shrink-0">
+                <div className="flex gap-3 shrink-0">
                   <Link href={`/quiz/${grid.id}`} className="bg-green-700 hover:bg-green-600 text-white font-bold px-5 py-2 rounded-lg transition">
                     ▶ Jouer
                   </Link>

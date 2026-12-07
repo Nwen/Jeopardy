@@ -126,7 +126,7 @@ export default function QuizPage({ params }: Readonly<{ params: Promise<{ id: st
               onChange={e => setNewPlayerName(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && addPlayer()}
               placeholder="Nom du joueur..."
-              className="flex-1 bg-purple-900 text-white px-4 py-3 rounded-xl outline-none placeholder-purple-500 focus:bg-purple-800 transition"
+              className="flex-1 bg-purple-900 text-white px-4 py-3 rounded-xl outline-hidden placeholder-purple-500 focus:bg-purple-800 transition"
             />
             <button onClick={addPlayer} className="bg-jeopardy-gold text-jeopardy-blue font-black px-5 py-3 rounded-xl hover:brightness-110 transition text-xl">
               +
@@ -163,7 +163,7 @@ export default function QuizPage({ params }: Readonly<{ params: Promise<{ id: st
     <main className="h-screen flex flex-col p-3 gap-3 overflow-hidden">
       {/* Nav */}
       <div className="flex items-center gap-3">
-        <Link href="/" className="text-purple-300 hover:text-white text-sm transition flex-shrink-0">← Quitter</Link>
+        <Link href="/" className="text-purple-300 hover:text-white text-sm transition shrink-0">← Quitter</Link>
         <h1 className="text-lg font-black text-jeopardy-gold uppercase tracking-wider flex-1 min-w-0 truncate">{grid.name}</h1>
       </div>
 
@@ -194,14 +194,14 @@ export default function QuizPage({ params }: Readonly<{ params: Promise<{ id: st
                     if (e.key === 'Enter') { confirmScoreEdit(i); }
                     else if (e.key === 'Escape') { setEditingScoreIdx(null); }
                   }}
-                  className="w-full text-center text-2xl font-black bg-white/20 rounded-lg outline-none mt-1 py-0.5"
+                  className="w-full text-center text-2xl font-black bg-white/20 rounded-lg outline-hidden mt-1 py-0.5"
                   autoFocus
                 />
               ) : (
                 <button
                   onClick={() => { setEditingScoreIdx(i); setEditScoreValue(String(p.score)); }}
                   title="Cliquer pour modifier"
-                  className={`text-5xl font-black mt-1 w-full rounded hover:opacity-70 transition ${p.score < 0 && !isActive ? 'text-red-400' : ''}`}
+                  className={`text-5xl font-black mt-1 w-full rounded-sm hover:opacity-70 transition ${p.score < 0 && !isActive ? 'text-red-400' : ''}`}
                 >
                   {p.score < 0 ? '−' : ''}{Math.abs(p.score)}
                 </button>
@@ -273,7 +273,7 @@ export default function QuizPage({ params }: Readonly<{ params: Promise<{ id: st
                 className="max-h-96 max-w-full object-contain rounded-xl mx-auto mb-8"
               />
             )}
-            <p className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-relaxed mb-10 break-words">{activeQuestion.question}</p>
+            <p className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-relaxed mb-10 wrap-break-word">{activeQuestion.question}</p>
 
             {!showAnswer ? (
               <button
